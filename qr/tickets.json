@@ -48,13 +48,33 @@
     "qr": "LPA:1$consumer.rsp.world$R9VSNAO2YSGK8ONCBCNXJGRM",
     "qrimg": "qr/esim_2.png",
     "install": "https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=LPA:1$consumer.rsp.world$R9VSNAO2YSGK8ONCBCNXJGRM"
-   },
+   }
+  ]
+ },
+ {
+  "id": "esim2",
+  "name": "eSIM 補網路",
+  "date": "2027-02-24",
+  "note": "補 8 日 eSIM 到期後的網路",
+  "icon": "📶",
+  "sub": "eSIM 3 無限流量＋eSIM 4 2 日 3GB",
+  "kind": "esim",
+  "users": [
    {
     "label": "eSIM 3（…Q8OS）",
     "short": "eSIM 3",
     "qr": "LPA:1$consumer.rsp.world$UKOIC3Q4RTB1YOTK9OGLQ8OS",
     "qrimg": "qr/esim_3.png",
-    "install": "https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=LPA:1$consumer.rsp.world$UKOIC3Q4RTB1YOTK9OGLQ8OS"
+    "install": "https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=LPA:1$consumer.rsp.world$UKOIC3Q4RTB1YOTK9OGLQ8OS",
+    "tip": "KKday 無限流量 8 日｜可以先裝好，8 日那張到期後再把行動數據切到這張"
+   },
+   {
+    "label": "eSIM 4（…CAD9）",
+    "short": "eSIM 4",
+    "qr": "LPA:1$rsp-eu.simlessly.com$3D9889E301F2F28FECF3DB7AFF34CAD9",
+    "qrimg": "qr/esim_4.png",
+    "install": "https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=LPA:1$rsp-eu.simlessly.com$3D9889E301F2F28FECF3DB7AFF34CAD9",
+    "tip": "2 日・3GB｜訂單 FVM452560｜只有 3GB，少看影片\n可以先裝好，8 日那張到期後再把行動數據切到這張"
    }
   ]
  }
