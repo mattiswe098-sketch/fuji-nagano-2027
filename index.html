@@ -724,7 +724,7 @@ var DAYS=[
  route:"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent("不忍池 弁天堂")+"&destination="+encodeURIComponent("東京都中央区日本橋本町1-1-5")+"&waypoints="+encodeURIComponent("湯島天満宮|アメ横商店街|浅草寺|東京スカイツリー|芝公園|増上寺")+"&travelmode=transit",
  items:[
   {t:"08:48",n:"はくたか554 長野 → 上野",tg:["train"],star:1,q:"長野駅",note:"10:16 到上野｜指定席 2 人｜¥20,643（2 人）\nNAVITIME 申請 ID SH000002155255\n出票後頁面會出現換票 QR Code（約 1/23 前 Email 通知）"},
-  {t:"10:25",n:"京成上野站前 APA 寄放行李",tg:["walk"],q:"東京都台東区上野2-14-26"},
+  {t:"10:25",n:"京成上野站前 APA 寄放行李",tg:["walk"],link:"https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%91%E3%83%9B%E3%83%86%E3%83%AB%E3%80%88%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85%E5%89%8D%E3%80%89&query_place_id=ChIJ7Y-EAZ6OGGARi7qKU9tlaps"},
   {t:"10:30",n:"不忍池・弁天堂",tg:["walk"],q:"不忍池 弁天堂",note:"APA 過馬路就到，沿池邊散步到弁天堂參拜\n冬天荷花已枯，主要看池景、弁天堂和水鳥"},
   {t:"11:30",n:"湯島天滿宮 賞梅",tg:["walk"],star:1,q:"湯島天満宮",note:"從不忍池南邊走路約 10 分鐘｜梅まつり期間，境內約 300 棵梅樹，以白梅為主\n2/23 是國定假日，人會很多｜免費"},
   {t:"12:25",n:"阿美橫町 午餐",tg:["walk","food"],q:"アメ横商店街",note:"草莓串、海鮮丼"},
@@ -744,12 +744,12 @@ var DAYS=[
  ]},
 {d:"2/24",w:"三",title:"婚紗拍攝日",sub:"MUSEWOOD 集合 → 山中湖・河口湖",ill:"wedding",wx:{n:"山中湖",lat:35.42,lon:138.87,ref:"往年 2 月山中湖：最高約 4°C、最低約 -8°C（約略）"},
  map:{"W": 400, "H": 340, "zones": [[6, 120, 190, 214, "#ECEFEA", "山中湖・河口湖"], [214, 30, 180, 304, "#F3EFE7", "東京"]], "lakes": ["M62.0 248.0 a46.0 14.0 0 1 0 92.0 0 a46.0 14.0 0 1 0 -92.0 0Z"], "fuji": [74, 196, "", "", "middle"], "segs": [["M300.0 78.0 Q330.4 88.3 352.0 112.0", "walk", "#D08A3C"], ["M352.0 112.0 Q213.1 132.8 108.0 226.0", "car", "#8A5BB0"], ["M108.0 226.0 Q217.9 269.0 330.0 232.0", "dash", "#8A5BB0"], ["M330.0 232.0 Q342.9 259.6 340.0 290.0", "walk", "#4F9A55"], ["M340.0 290.0 Q270.9 193.3 300.0 78.0", "rail", "#E39A2E"]], "nodes": [[300, 78, "home", "家", [284, 83, "end"], "APA 京成上野", ""], [352, 112, "n", "1", [340, 136, "end"], "MUSEWOOD 集合", "時間待定"], [108, 226, "n", "2", [108, 276, "middle"], "拍婚紗", "白天"], [330, 232, "n", "3", [316, 237, "end"], "東京站丸之內", "紅磚站舍夜景"], [340, 290, "n", "4", [326, 295, "end"], "銀座", "晚餐、逛街"]], "legend": [["家-1", "walk", "#D08A3C", "計程車約 5–10 分"], ["1-2", "car", "#8A5BB0", "婚紗公司包車"], ["2-3", "dash", "#8A5BB0", "包車回東京（送到東京站要先確認）"], ["3-4", "walk", "#4F9A55", "走路約 15 分"], ["4-家", "rail", "#E39A2E", "銀座線 銀座→上野，約 15 分"]], "cap": "示意圖，不照比例。"},
- route:"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent("東京都台東区上野2-14-26")+"&destination="+encodeURIComponent("東京都台東区松が谷3-1-1")+"&travelmode=walking",
+ route:"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent("アパホテル〈京成上野駅前〉")+"&origin_place_id=ChIJ7Y-EAZ6OGGARi7qKU9tlaps&destination="+encodeURIComponent("東京都台東区松が谷3-1-1")+"&travelmode=walking",
  items:[
   {t:"待定",n:"APA → MUSEWOOD WEDDING 集合",tg:["taxi"],star:1,q:"東京都台東区松が谷3-1-1",note:"計程車約 5–10 分鐘"},
   {t:"白天",n:"包車 → 山中湖、河口湖拍婚紗",tg:["car"],star:1,note:"集合時間、化妝地點、雨雪備案待確認"},
   {t:"晚上",n:"東京站丸之內 → 銀座晚餐",tg:["car","walk","food"],q:"東京駅 丸の内駅舎",note:"拍完包車直接送到東京站丸之內（要跟婚紗公司確認能不能送）\n紅磚站舍夜景 → 走路約 15 分鐘到銀座，晚餐、逛街"},
-  {t:"約 21:00",n:"銀座線 銀座 → 上野｜回 APA",tg:["train","hotel"],q:"東京都台東区上野2-14-26",note:"直達不用轉車，約 15 分鐘"}
+  {t:"約 21:00",n:"銀座線 銀座 → 上野｜回 APA",tg:["train","hotel"],link:"https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%91%E3%83%9B%E3%83%86%E3%83%AB%E3%80%88%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85%E5%89%8D%E3%80%89&query_place_id=ChIJ7Y-EAZ6OGGARi7qKU9tlaps",note:"直達不用轉車，約 15 分鐘"}
  ]},
 {d:"2/25",w:"四",title:"東京 → 高雄",sub:"Skyliner → 成田 T1",ill:"plane",wx:{n:"成田",lat:35.77,lon:140.39,ref:"往年 2 月成田：最高約 10°C、最低約 -1°C（約略）"},
  map:{"W": 400, "H": 340, "zones": [[6, 40, 150, 294, "#ECEFEA", "台灣"], [166, 40, 228, 294, "#F3EFE7", "日本"]], "segs": [["M250.0 96.0 Q260.8 126.1 282.0 150.0", "walk", "#D08A3C"], ["M282.0 150.0 Q326.3 185.4 352.0 236.0", "rail", "#3F5A80"], ["M352.0 236.0 Q223.7 365.7 78.0 256.0", "fly", "#7FA3C8"]], "nodes": [[250, 96, "home", "家", [266, 101, "start"], "APA 京成上野", "08:15 退房"], [282, 150, "n", "1", [296, 155, "start"], "京成上野站", "08:40 Skyliner"], [352, 236, "n", "2", [352, 264, "middle"], "成田 T1 南翼", "約 09:25 到"], [78, 256, "n", "3", [78, 284, "middle"], "高雄小港機場", "15:45 抵達"]], "notes": [[200, 66, "✈ BR107 12:25 起飛", "middle"]], "legend": [["家-1", "walk", "#D08A3C", "走路約 3 分"], ["1-2", "rail", "#3F5A80", "Skyliner 指定班次，約 45 分"], ["2-3", "fly", "#7FA3C8", "長榮 BR107 12:25→15:45（台灣）"]], "cap": "示意圖，不照比例。"},
@@ -1179,13 +1179,13 @@ var HOTELS=[
  {d:"2/20–2/21",n:"The Celecton 松本",mc:"75 851 214*61",a:"長野縣松本市城西 1-3-38",q:"36.23845446183523,137.96483087520988",tel:"0263-88-0202",via:"KLOOK",no:"EHV105953",p:"NT$1,458＋停車 ¥1,000",st:["已付","paid"],info:"雙人房・禁菸｜不含早餐｜松本城走路 3 分鐘｜男女分開大浴場｜停車 33 格先到先停｜入住 15:00，退房 10:00"},
  {d:"2/21–2/22",n:"山崎屋旅館",mc:"341 816 773*00",a:"長野縣下高井郡山之內町平穩 2299（安代溫泉）",q:"長野県下高井郡山ノ内町平穏2299",tel:"0269-33-3025",via:"旅館官網／email",p:"約 ¥38,320（估算）",st:["現場付","onsite"],info:"白樺の間｜一泊二食 ¥14,850（＋入湯稅、住宿稅、暖氣費）｜加點：烤岩魚＋河魚生魚片、骰子牛排＋馬肉生魚片｜免費停車約 10 格｜入住 15:00–18:00，退房 10:00"},
  {d:"2/22–2/23",n:"Livemax Premium 長野站前",a:"長野縣長野市栗田 995-1",q:"長野県長野市栗田995-1",tel:"026-225-1050",via:"Booking.com",no:"6683038914",p:"¥6,436",st:["已付","paid"],info:"小型雙人床房・禁菸｜長野站東口走路 2–3 分鐘｜有大浴場｜入住 15:00，退房 10:00"},
- {d:"2/23–2/25（2 晚）",n:"京成上野站前 APA 酒店",a:"東京都台東區上野 2-14-26",q:"東京都台東区上野2-14-26",via:"KLOOK",no:"JKR450356",p:"NT$7,427",st:["已付","paid"],info:"雙人房・禁菸｜不含早餐｜京成上野站前，搭 Skyliner 最方便｜住宿稅可能另收"}
+ {d:"2/23–2/25（2 晚）",n:"京成上野站前 APA 酒店",a:"東京都台東區上野 2-14-26",q:"東京都台東区上野2-14-26",link:"https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%91%E3%83%9B%E3%83%86%E3%83%AB%E3%80%88%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85%E5%89%8D%E3%80%89&query_place_id=ChIJ7Y-EAZ6OGGARi7qKU9tlaps",via:"KLOOK",no:"JKR450356",p:"NT$7,427",st:["已付","paid"],info:"雙人房・禁菸｜不含早餐｜京成上野站前，搭 Skyliner 最方便｜住宿稅可能另收"}
 ];
 var bgs=["pink","","ice","butter","tea","sky","pink"];
 document.getElementById("hotels").innerHTML=HOTELS.map(function(h,i){
   return '<div class="card hotel '+bgs[i]+'"><span class="date">'+h.d+'</span><h3>'+esc(h.n)+'</h3><div style="margin-top:4px"><span class="pill '+h.st[1]+'">'+h.st[0]+'</span><span class="pill">'+esc(h.via)+'</span>'+(h.no?'<span class="pill">訂單 '+h.no+'</span>':"")+'</div>'+
   '<dl class="kv"><dt>價錢</dt><dd>'+esc(h.p)+'</dd>'+(h.mc?'<dt>Mapcode</dt><dd><b class="mcv">'+esc(h.mc)+'</b> <button type="button" class="btn" data-copy="'+esc(h.mc)+'">複製</button></dd>':'')+'<dt>地址</dt><dd>'+esc(h.a)+'</dd><dt>說明</dt><dd>'+esc(h.info)+'</dd></dl>'+
-  '<div class="acts"><a class="btn nav" target="_blank" rel="noopener" href="'+gq(h.q)+'">📍 導航</a>'+(h.tel?'<a class="btn tel" href="tel:+81'+h.tel.replace(/^0/,"").replace(/-/g,"")+'">📞 '+h.tel+'</a>':"")+'</div></div>';
+  '<div class="acts"><a class="btn nav" target="_blank" rel="noopener" href="'+(h.link||gq(h.q))+'">📍 導航</a>'+(h.tel?'<a class="btn tel" href="tel:+81'+h.tel.replace(/^0/,"").replace(/-/g,"")+'">📞 '+h.tel+'</a>':"")+'</div></div>';
 }).join("");
 
 /* ---------- 待辦清單 ---------- */
