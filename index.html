@@ -166,6 +166,11 @@ h2.sec .dot svg{width:18px;height:18px}
 .tk-tip{font-size:12px !important;margin-top:12px !important;line-height:1.6}
 .tk-used{margin-top:10px;font-size:13px;border:2px solid #3E3A39;border-radius:999px;padding:5px 14px;background:#B9DAA5;cursor:pointer}
 .tk-used.done{background:#EEE}
+.tk-esim{margin:12px 6px 0;display:flex;flex-direction:column;gap:8px}
+.tk-esim a,.tk-esim button{display:block;text-align:center;font-size:16px;font-weight:700;border:3px solid #3E3A39;border-radius:999px;padding:10px 12px;cursor:pointer;color:#3E3A39;text-decoration:none}
+.tk-esim a{background:#9FD3E6}.tk-esim button{background:#fff;font-size:14px;padding:7px 12px}
+.tk-esim .tk-lnk{font-size:11px;word-break:break-all;opacity:.7;margin:0;user-select:all;-webkit-user-select:all}
+.tk-esim .tk-warn{font-size:12px;line-height:1.6;text-align:left;margin:2px 4px 0}
 .upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:120;display:flex;gap:10px;align-items:center;background:var(--butter);border:var(--line);border-radius:999px;padding:6px 8px 6px 16px;font-size:14px;box-shadow:0 4px 0 var(--ink);max-width:calc(100% - 32px)}
 .fst{margin-top:10px;border:2px dashed var(--ink);border-radius:14px;padding:10px 12px;background:var(--paper)}
 .fst .fsh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700}
@@ -410,6 +415,11 @@ footer svg{width:120px;height:60px;display:block;margin:0 auto 6px}
       <div class="tk-who" id="tk-who"></div>
       <div class="tk-dots" id="tk-dots"></div>
       <div class="tk-seg" id="tk-seg"></div>
+      <div class="tk-esim" id="tk-esim" hidden>
+        <a id="tk-inst" href="#" rel="noopener">📲 一鍵安裝 eSIM（iPhone）</a>
+        <span class="tk-lnk" id="tk-lnk"></span><button type="button" id="tk-cp">🔗 複製安裝連結</button>
+        <p class="tk-warn">⚠️ 每張只能安裝一次，裝好後不要刪除這張 eSIM<br>需要 iOS 17.4 以上；點了會直接跳到 iPhone 的安裝畫面<br>到日本後：設定 → 行動服務，把「行動數據」切到這張 eSIM，並打開「數據漫遊」</p>
+      </div>
       <p class="tk-tip">左右滑動也可以切換・打開時螢幕不會自動變暗<br>掃描前記得把螢幕亮度調高</p>
       <button type="button" class="tk-used" id="tk-used"></button>
     </div>
@@ -1002,7 +1012,7 @@ document.addEventListener("click",function(e){
   function sel(btn){var el=btn.previousElementSibling;if(!el)return;var r=document.createRange();r.selectNodeContents(el);var s2=window.getSelection();s2.removeAllRanges();s2.addRange(r);}
 });
 /* ---------- 票券 QR Code ---------- */
-var TICKETS_DATA=[{"id":"jigokudani","name":"地獄谷野猿公苑 入苑券","date":"2027-02-22","time":"09:00","source":"Webket","note":"Web入苑券 一般大人 ¥880","purchased":"2026-11-24","users":[{"label":"使用者 1","qr":"20261124088002012210221304010200206210710","qrimg":"qr/jigokudani_u1.png","qrdata":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATYAAAE2AQAAAADDx4MEAAAB9klEQVR4Xu1aS26DUAy0G6QuyY3gyr0BHKU3CMtKIFf+PCBKaFi8uJuZXRB5C8+zPWPDQmewfJx5i4jw3nMgLogL8uMYZ/ODRGQux7QzyUAXLWEXkaE81lfOnof3auSlGJQK7sk4+mGi1p46W4hzjTi/RsR5ZGYiWliGdiZmbvSvCzNf/QzwkcpHQEvVxLyvYQHw8R98EHHfitAYWbEBfOTwYXWJqHMbsjTUfTUzE316U9dnqFd/oPY9fdRXJrJcaQWgr47xDj4eQN3NiNoAvZtUr5Tfhb1hjKaqJlNaiqkhGq+L/ax9D3DeAUJLaYFSryGDuw4R8x+rCUH8cvr5agXJrXmhJ+yhO3X480PUvqd3WeFdo7Ty7lYmJ+AjlY+1Nnku2M+YZInckB/Zeldrk3UNS4itawQV0LvJencmE7huALVKiVauAuRHNh+ld5vr0ExxUtQUQl+9wHv6eeSHiV5NjUiXoAf9PLufF2jlUn1lIstXH7EEqX0PcN6xn9E1h6FMdX3/EUNe+PPM/uH3dNsP2pTEW4cPsaKz4z7n+fMwgN7KXe/uAH2Vnx8PsHlJmWkpkB85+XEfZ92fa72S74a4VzsSi3XwkcTHqqVWk67zkjCFqz3E/iOXj8DOf+D7q3OoXccZ3+8+Re044zzEGTrsGGfz4xdxfq8ATGS9lwAAAABJRU5ErkJggg=="},{"label":"使用者 2","qr":"20261124088002022210221304010200906210710","qrimg":"qr/jigokudani_u2.png","qrdata":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATYAAAE2AQAAAADDx4MEAAACJUlEQVR4Xu1ay26DMBCcLUg5hj8if1b1z+BT8gGVyLESaKt9YNo0AQ7GPWTnECmEGLTjmfWuTYw9mN723AUg7nuMiEvEJfTxHHv1AWYe52HOI9Ayi4VVzN18WW7ZO17cl0OXrOiEhY9mImb+IuCsV42tiHOOOG/D49wTEYCJgNuJiaiWv05E1NgYwUcZPjTuCRUTzp/EwPT7h+CjEB+P533vqlgQ+iiqj9bKEFWFiAQnS+pyLfxqBcfMU1JcAHCHibg7Sz6/6VUzrmOeu41Xe64JIsXFVEHttZaVb/jVJo6YLxNZwujnVZW/xa0G+kbWXKGPUvncSw8BWh7FryqrRrT+SEXIEfNgD17tucYHpDTnTuvzQexLSkFhxir1qM8L6wPtAKOCO6PCvwYfG8it39S/ci14/0rlotIQjkIfxfQh/FrERR+WuwWVawa68o18XjKfp/6useCqWJgJfZTTR2rtasKY07s03S29z03e3D4Z4z2BW5UudS1rCDOzZiy9R/4o6lcLVBCjceRbH8HHKo7QuWxzKBrxqwHSztLSXN8k6vM15OYjaUEThpce5lxJJOFX5fzKt536C7SXKH41gIBaPiAf1m3MPQ9ivMe4jwu9S6Xu/ZIfpx0ifvvil7dO0f3zGszXGnSR9a5vrAcfhfj4mz+kq+tF4dzTivVu5nm/grvzV0srMc5f7UFuH5ezJDsQ53cL+VVufmO8/8j75fz01fj9Bh/2bZ2XHJfrAAAAAElFTkSuQmCC"}],"icon":"🐒","sub":"09:00｜Webket｜一般大人 ¥880"}];/*TICKETS_END*/
+var TICKETS_DATA=[{"id":"jigokudani","name":"地獄谷野猿公苑 入苑券","date":"2027-02-22","time":"09:00","source":"Webket","note":"Web入苑券 一般大人 ¥880","purchased":"2026-11-24","users":[{"label":"使用者 1","qr":"20261124088002012210221304010200206210710","qrimg":"qr/jigokudani_u1.png","qrdata":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATYAAAE2AQAAAADDx4MEAAAB9klEQVR4Xu1aS26DUAy0G6QuyY3gyr0BHKU3CMtKIFf+PCBKaFi8uJuZXRB5C8+zPWPDQmewfJx5i4jw3nMgLogL8uMYZ/ODRGQux7QzyUAXLWEXkaE81lfOnof3auSlGJQK7sk4+mGi1p46W4hzjTi/RsR5ZGYiWliGdiZmbvSvCzNf/QzwkcpHQEvVxLyvYQHw8R98EHHfitAYWbEBfOTwYXWJqHMbsjTUfTUzE316U9dnqFd/oPY9fdRXJrJcaQWgr47xDj4eQN3NiNoAvZtUr5Tfhb1hjKaqJlNaiqkhGq+L/ax9D3DeAUJLaYFSryGDuw4R8x+rCUH8cvr5agXJrXmhJ+yhO3X480PUvqd3WeFdo7Ty7lYmJ+AjlY+1Nnku2M+YZInckB/Zeldrk3UNS4itawQV0LvJencmE7huALVKiVauAuRHNh+ld5vr0ExxUtQUQl+9wHv6eeSHiV5NjUiXoAf9PLufF2jlUn1lIstXH7EEqX0PcN6xn9E1h6FMdX3/EUNe+PPM/uH3dNsP2pTEW4cPsaKz4z7n+fMwgN7KXe/uAH2Vnx8PsHlJmWkpkB85+XEfZ92fa72S74a4VzsSi3XwkcTHqqVWk67zkjCFqz3E/iOXj8DOf+D7q3OoXccZ3+8+Re044zzEGTrsGGfz4xdxfq8ATGS9lwAAAABJRU5ErkJggg=="},{"label":"使用者 2","qr":"20261124088002022210221304010200906210710","qrimg":"qr/jigokudani_u2.png","qrdata":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATYAAAE2AQAAAADDx4MEAAACJUlEQVR4Xu1ay26DMBCcLUg5hj8if1b1z+BT8gGVyLESaKt9YNo0AQ7GPWTnECmEGLTjmfWuTYw9mN723AUg7nuMiEvEJfTxHHv1AWYe52HOI9Ayi4VVzN18WW7ZO17cl0OXrOiEhY9mImb+IuCsV42tiHOOOG/D49wTEYCJgNuJiaiWv05E1NgYwUcZPjTuCRUTzp/EwPT7h+CjEB+P533vqlgQ+iiqj9bKEFWFiAQnS+pyLfxqBcfMU1JcAHCHibg7Sz6/6VUzrmOeu41Xe64JIsXFVEHttZaVb/jVJo6YLxNZwujnVZW/xa0G+kbWXKGPUvncSw8BWh7FryqrRrT+SEXIEfNgD17tucYHpDTnTuvzQexLSkFhxir1qM8L6wPtAKOCO6PCvwYfG8it39S/ci14/0rlotIQjkIfxfQh/FrERR+WuwWVawa68o18XjKfp/6useCqWJgJfZTTR2rtasKY07s03S29z03e3D4Z4z2BW5UudS1rCDOzZiy9R/4o6lcLVBCjceRbH8HHKo7QuWxzKBrxqwHSztLSXN8k6vM15OYjaUEThpce5lxJJOFX5fzKt536C7SXKH41gIBaPiAf1m3MPQ9ivMe4jwu9S6Xu/ZIfpx0ifvvil7dO0f3zGszXGnSR9a5vrAcfhfj4mz+kq+tF4dzTivVu5nm/grvzV0srMc5f7UFuH5ezJDsQ53cL+VVufmO8/8j75fz01fj9Bh/2bZ2XHJfrAAAAAElFTkSuQmCC"}],"icon":"🐒","sub":"09:00｜Webket｜一般大人 ¥880"},{"id":"esim","name":"KKday 日本無限流量 eSIM（8 日）","date":"2027-02-16","source":"KKday","note":"無限流量 8 日・iPhone 一鍵安裝","purchased":"2026-11-14","icon":"📶","sub":"KKday｜無限流量 8 日｜一鍵安裝","kind":"esim","users":[{"label":"eSIM 1（…KQ8Z）","short":"eSIM 1","qr":"LPA:1$consumer.rsp.world$A6HYGLKDPNLZGNASZF0PKQ8Z","qrimg":"qr/esim_1.png","install":"https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=LPA:1$consumer.rsp.world$A6HYGLKDPNLZGNASZF0PKQ8Z","qrdata":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATYAAAE2AQAAAADDx4MEAAADDElEQVR4Xu1aTZKqYAxMxCrcfd4Ab4I3A24GN4EbwA6qwH7V+XDeLEZkRjdvXnrnaDFlTKc7PwrZg+Ww51Mi4p/7Gh6X1+IiQBmfkAEYJZlFFBAAZY42vpVi9jg/jnMBYA1VOiezQAWqWjZXCypG5+9DfCuvGtWLiAwnmY5LehMRlQJlXot0qmevkzvjPAVM6aw3sl9X+q/41u+xA7/0eVM6CxIw/xT1pzj80u/7Hv7ugMUvt3I6ZBhOix51YT0tC71Gleqd59u/R6UaC+UURspRAhWRCtWVZVL15Hr0GBTsO8YUsyS4iZn5os4/3nE/9KLvPIhUpTTXTi+DUs9lOShEzI02l47p6zzfzNPSCiVaCcCYADcFQDNas0z2oU/hefqGPI3o8p4FdZblABWFKvujTrMuG07enz8EUBaWkewlmZFWTw30TVkfeu8vt3luwtNmwJiS53dE4x76AOf5yzyPKRnzNLBhT2bOQTgGkby2v3o9faZHOeqszdCnGJOV5yKF5WkG0tz1aEuPChr0vDmbziQTWyFFSd/ZZk0cb3h/+aLvXAeb7C9pm9KZxklA32lxbr2ebiPqOSMlklqhjHq0shwg/Z3nr+ZpnCPlNX1nGAIw8zWNZ1kAzaVTdd+5AcavulJ3mjPnxXrkTF5UKo7mc9Lf50jP9HwdxJkfWnEnehuc58/ybxdi6WQj37OgJpHoH3Df9FyP6DvZCUUhms22y7qVy3oJHOP5XP4BbNFLPbf8s/bcAmhdexbXmh6/l/XcfFMtXKmHOFe+I/ZHa/Z6nm7k6QprJGmI1jsF2HhEnOfv0CPO5bkjUr0EDCdZjvZUcFovwrG8+6ZncV7vQYazTCeRZL1TYPxsCMpxsffxD2A6He88LNGS+X4ix3VRXGsSrudf4wdxGc6SDsflyHsQUYVeY3tktv8Hz3vKjz34h/5v6E53nitQVqgbyvzg90gb+HTnQUMkSzrpwfbshRZ088zK0fNvs07uwd/7zj4aT+pR7I/iFM/3GlvgTcIO+B33+/Tof9OPt3zfP05PEvEUpYvsAAAAAElFTkSuQmCC"},{"label":"eSIM 2（…JGRM）","short":"eSIM 2","qr":"LPA:1$consumer.rsp.world$R9VSNAO2YSGK8ONCBCNXJGRM","qrimg":"qr/esim_2.png","install":"https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=LPA:1$consumer.rsp.world$R9VSNAO2YSGK8ONCBCNXJGRM","qrdata":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATYAAAE2AQAAAADDx4MEAAADAklEQVR4Xu1aUY7qMAy0KVL4CzcoN+neLHCz7k3SG7R/ILX109gt+1aipSuWn5VHfCBSBTHYnrETFtqCYbflKSLy5x7DeXmNFxI52w5lS+FKRIUYzlRJtqUgvfO8zHMCXZliC6L0MWaiJDVRiSWw6vy9FqfK3yfziYhid6CiH3bCYPp84Q+ihvnodXIZ+6+lrmyvREW/35GwXM5U1c191eP0Mf7jjzoGfcVYjESUaC6gCufvF/K8Qjk15bnth2JgFn19aEFtnedlIP4uzFoo4zV04RaGAl40MfSowdLB43QZk/sRkTZOdmgkNfOpru6L7odezHP4ziRSl5boQdQ5iRClyY9GubrvXITpzGfKKIhBuv0QZCRWMarqMpfSHGHnXY9e06O5PyrzvT8aWUgogWmQb7bfeV6A5rl2QtDt0Ft7aWleZaKI8HX+FqF01WjFI971hYwsYmFZafZr8fT4+6U8lxwRqAWI1i2Tso9G3vVo1TedU63r0ZgiHsnqZFUj+6Pn+Tp/yPOvgZFCx3BAmWOL/Pc8fzHPrT9KNTWnjuMVeoQ0Z90WeoQxnvdH63qkcp6R0OiQTI4wL1bf2fq8eAVbdXrqjyTbXH4aLM/1oIQbcN/5RI+oso5d47TooUfQc1RUEOj8PdOjujJFh2+f8hyHHVApBKD7oWX8JM+pkhr+sg2mR3d/P487vb9c1yNEJJRH89xsO9pOBC/0yPujZ/yJ5DJHVfNC5nmn+qFSbaf7zld959c5O0Xkuc07dbBsbZPPQdbxfS6vcyTtL9W3i2T3Q6vYqke76fgIB0jdIXShJ8H5kXWnzYk6LlEnfrDfJvyl/eb7IFpPCXMQhOkF82IMPBs/f3vim+yeR8cHCv3AvJv7c/tcj+X+UrxswRt/rw081Dgx8TlxUjfQHG8H53mL7iPRh3DbCYw78vzz1Jy6o16ne+P/9lv1fhPe8jvmex43PtCwN51hkUua9NzzfFP8reLb/U4okh7A2aUlnB+13sevgf0e90O8pR5sgH/vY/wDqfce80zjNgIAAAAASUVORK5CYII="},{"label":"eSIM 3（…Q8OS）","short":"eSIM 3","qr":"LPA:1$consumer.rsp.world$UKOIC3Q4RTB1YOTK9OGLQ8OS","qrimg":"qr/esim_3.png","install":"https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=LPA:1$consumer.rsp.world$UKOIC3Q4RTB1YOTK9OGLQ8OS","qrdata":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATYAAAE2AQAAAADDx4MEAAADGUlEQVR4Xu1abY6qQBCsXkzg33gD9iZ4M+BmeBO4AfyDBLdfqgc2vuSBbtTs203XLx1HkLI/qntaFPfg8nbPLgC+799wXh7jBapVvELehxGpzoBoNN5C2/hRqrPzvM1zqaqkasjSEYBcBFypzifkfMFF5+8xOzX+ziLvQOjTEZdD8iEqkAplA6ATOXqc3MaV/Q0kKqGj09Vlcf8Fbqc37TT0U4bLASoCRSlyuvqK83eTv10Yf4WFU4RxymASSYG6QtGAAbV3P9/381qEgXI4Ih3SKY1xUquyPjFMimSej7bBhB3RBx1ND9H+uNAUn5+5HnrQz6k7ywZFu+TzBaZGC21z7UPvuvNGPi+0pkYPQzDd+QGIrHo+dDmFp+ejx/KRWWTRFC3yHkhHJDOE4YCyyQokt9NdRD8H8ha00qg7rcAsGU9b5+8WfzHztKzPU13q888CnYGSWcr9/HE/t3y0CkwkluyBsiL51glxnnd1U1XQTlmfq+pM/rid3RGGSaPT7XQLlmfUlM+yhW04Rk9l2dOGngw6f8/wc20sHemIdAb7SMZ+XA5K83Wed3iuT4yT7SAZpnS+JB9QGisbIR37c0PmuvNRO2U+j43NgnWQzsmsbxCoLAGh8zr+hu40iW4NeMs8cfeySjVl1b3rpk3dVJvs7N6HpWVEH4+6HcjPR2sje335hHzEStIUZiwvV565yvLS8/4erDzihqU+0pl9EJppVTTM8izb3c/383nR5HrOuwzTwQ6FlOca2qArtDvSLN3Pn+Dnsd8Z+0jJnJiZru0R1keej3Zw1Zc3g1zL888+ErwPsoMv6Bw7PrKT9inofLE30KqM8j70lPdfud5d+MLvuwvfeb11HiToOB0SpZ8rSlOjdqzpffltXM95dBkz9zoiV1fL/Ad4Kvyd/+89+EG/bzjaMTvPiVXs2XjO2duYzU96jl288v+w0zebU+A4TalNnFMyvPK+T4r3d+ElzxHnPEIXxklSVfaRgFpK6vZBzCxfct878Fvu+/d8J8cZrN9p9RG7I95X3kfk6iZ8jnsDv8WP/vfn+ANcwwIoSR2VCgAAAABJRU5ErkJggg=="}]}];/*TICKETS_END*/
 (function(){
   var list=document.getElementById("tk-list"),sheet=document.getElementById("tk-sheet");if(!list||!sheet)return;
   var PLAN=[
@@ -1035,13 +1045,14 @@ var TICKETS_DATA=[{"id":"jigokudani","name":"地獄谷野猿公苑 入苑券","d
     document.getElementById("tk-who").textContent=u.label;
     document.getElementById("tk-dots").innerHTML=t.users.map(function(x,j){return '<i class="'+(j===idx?'on':'')+'"></i>';}).join("");
     Array.prototype.forEach.call(document.querySelectorAll("#tk-seg button"),function(b,j){b.classList.toggle("on",j===idx);b.setAttribute("aria-pressed",j===idx?"true":"false");});
-    var ub=document.getElementById("tk-used"),used=isUsed(t,idx);ub.textContent=used?"↺ 取消已使用標記":"✓ 標記已使用";ub.classList.toggle("done",used);
+    var es=document.getElementById("tk-esim");es.hidden=!u.install;if(u.install){document.getElementById("tk-inst").href=u.install;document.getElementById("tk-lnk").textContent=u.install;}
+    var ub=document.getElementById("tk-used"),used=isUsed(t,idx),ins=t.kind==="esim";ub.textContent=used?(ins?"↺ 取消已安裝標記":"↺ 取消已使用標記"):(ins?"✓ 標記已安裝":"✓ 標記已使用");ub.classList.toggle("done",used);
   }
   function open(id){
     cur=TK.filter(function(t){return t.id===id;})[0];if(!cur)return;lastFocus=document.activeElement;
     document.getElementById("tk-title").textContent=(cur.icon?cur.icon+" ":"")+cur.name;
     var dt=new Date(cur.date+"T00:00:00Z");document.getElementById("tk-sub").textContent=cur.date.replace(/-/g,"/")+"（"+wk[dt.getUTCDay()]+"）"+(cur.time?" "+cur.time:"")+(cur.note?"｜"+cur.note:"");
-    document.getElementById("tk-seg").innerHTML=cur.users.map(function(u,j){return '<button type="button" data-u="'+j+'">'+esc(u.label)+'</button>';}).join("");
+    document.getElementById("tk-seg").innerHTML=cur.users.map(function(u,j){return '<button type="button" data-u="'+j+'">'+esc(u.short||u.label)+'</button>';}).join("");
     document.getElementById("tk-seg").hidden=cur.users.length<2;
     sheet.hidden=false;document.body.style.overflow="hidden";show(0);document.getElementById("tk-close").focus();
     try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){wake=w;}).catch(function(){});}catch(e){}
@@ -1052,6 +1063,10 @@ var TICKETS_DATA=[{"id":"jigokudani","name":"地獄谷野猿公苑 入苑券","d
   sheet.addEventListener("click",function(e){if(e.target===sheet)close();});
   document.addEventListener("keydown",function(e){if(sheet.hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowRight")show(idx+1);else if(e.key==="ArrowLeft")show(idx-1);});
   document.getElementById("tk-seg").addEventListener("click",function(e){var b=e.target.closest("[data-u]");if(b)show(+b.getAttribute("data-u"));});
+  document.getElementById("tk-cp").addEventListener("click",function(){var b=this,v=document.getElementById("tk-lnk").textContent,t0="🔗 複製安裝連結";
+    function done(ok){b.textContent=ok?"已複製":"請長按上面的連結選取";setTimeout(function(){b.textContent=t0;},1500);}
+    function sel(){var el=document.getElementById("tk-lnk"),r=document.createRange();r.selectNodeContents(el);var s2=window.getSelection();s2.removeAllRanges();s2.addRange(r);}
+    try{navigator.clipboard.writeText(v).then(function(){done(true);},function(){sel();done(false);});}catch(err){sel();done(false);}});
   document.getElementById("tk-used").addEventListener("click",function(){var k=usedKey(cur,idx);if(isUsed(cur,idx)){try{localStorage.removeItem(k);}catch(e){}}else store(k,"1");show(idx);});
   var sx=null;var q=document.getElementById("tk-qr");
   q.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;},{passive:true});
@@ -1172,7 +1187,7 @@ document.getElementById("hotels").innerHTML=HOTELS.map(function(h,i){
 }).join("");
 
 /* ---------- 待辦清單 ---------- */
-var TODO_VER="2026-12-07a";
+var TODO_VER="2026-12-12a";
 var DEFAULT_TODO=[
  ["11/23 13:00 早期予約淺間號（2/23 長野→上野）","搶票"],
  ["11/23 23:00 搶地獄谷門票（2/22 09:00 時段）","搶票"],
@@ -1193,7 +1208,8 @@ var DEFAULT_TODO=[
  ["換日圓現金","行李"],
  ["準備 Suica（手機或實體卡），搭 JR 山手線用","交通"],
  ["台灣駕照正本＋日文譯本（監理站申請）","行李"],
- ["出發前 1–2 週看積雪，決定 2/23 是否走越後湯澤","出發前"]
+ ["出發前 1–2 週看積雪，決定 2/23 是否走越後湯澤","出發前"],
+ ["在網站 QR 頁面一鍵安裝 eSIM（依 KKday 說明的時間安裝）","出發前"]
 ];
 function freshTodos(){return DEFAULT_TODO.map(function(x){return {t:x[0],g:x[1],d:false};});}
 var todos=null, saved=null;

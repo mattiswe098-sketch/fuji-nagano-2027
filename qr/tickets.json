@@ -23,5 +23,39 @@
   ],
   "icon": "🐒",
   "sub": "09:00｜Webket｜一般大人 ¥880"
+ },
+ {
+  "id": "esim",
+  "name": "KKday 日本無限流量 eSIM（8 日）",
+  "date": "2027-02-16",
+  "source": "KKday",
+  "note": "無限流量 8 日・iPhone 一鍵安裝",
+  "purchased": "2026-11-14",
+  "icon": "📶",
+  "sub": "KKday｜無限流量 8 日｜一鍵安裝",
+  "kind": "esim",
+  "users": [
+   {
+    "label": "eSIM 1（…KQ8Z）",
+    "short": "eSIM 1",
+    "qr": "LPA:1$consumer.rsp.world$A6HYGLKDPNLZGNASZF0PKQ8Z",
+    "qrimg": "qr/esim_1.png",
+    "install": "https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=LPA:1$consumer.rsp.world$A6HYGLKDPNLZGNASZF0PKQ8Z"
+   },
+   {
+    "label": "eSIM 2（…JGRM）",
+    "short": "eSIM 2",
+    "qr": "LPA:1$consumer.rsp.world$R9VSNAO2YSGK8ONCBCNXJGRM",
+    "qrimg": "qr/esim_2.png",
+    "install": "https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=LPA:1$consumer.rsp.world$R9VSNAO2YSGK8ONCBCNXJGRM"
+   },
+   {
+    "label": "eSIM 3（…Q8OS）",
+    "short": "eSIM 3",
+    "qr": "LPA:1$consumer.rsp.world$UKOIC3Q4RTB1YOTK9OGLQ8OS",
+    "qrimg": "qr/esim_3.png",
+    "install": "https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=LPA:1$consumer.rsp.world$UKOIC3Q4RTB1YOTK9OGLQ8OS"
+   }
+  ]
  }
 ]
