@@ -134,6 +134,9 @@ h2.sec .dot svg{width:18px;height:18px}
 .fj-dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);vertical-align:-1px}
 .fj-dot.r{background:var(--coral)} .fj-dot.d{background:var(--yellow)}
 .fj-days{display:flex;gap:7px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 8px;-webkit-overflow-scrolling:touch}
+.fj-trip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.fj-lb{margin:10px 0 4px;font-size:13px}
+.fj-lb+.fj-days{margin-top:0}
 .fj-day{flex:0 0 62px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:5px 0 6px;text-align:center;font-size:13px;line-height:1.35;cursor:pointer}
 .fj-day b{display:block;font-size:15px;font-weight:400}
 .fj-day svg{display:block;margin:2px auto;width:38px;height:30px}
@@ -1155,14 +1158,14 @@ var TICKETS_DATA=[{"id":"jigokudani","name":"地獄谷野猿公苑 入苑券","d
   function draw(h,off){
     var days=[],now=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
     if(h)h[0].hourly.time.forEach(function(t){var d=t.slice(0,10);if(d>=now&&days.indexOf(d)<0)days.push(d);});
-    Object.keys(TRIP).forEach(function(d){if(d>=now&&days.indexOf(d)<0)days.push(d);});
-    if(!days.length){box.innerHTML='<p class="fx-meta">暫時抓不到預報，請用下方按鈕查看。</p>';return;}
-    days.sort();if(days.indexOf(cur)<0)cur=days[0];
-    var st=days.map(function(d){var L=lab(d),a=h&&grade(h,d,6,10),b=h&&grade(h,d,10,16),g=a&&b?(a.lv<=b.lv?a:b):a||b;
-      return '<button type="button" class="fj-day'+(TRIP[d]?' trip':'')+'" data-d="'+d+'" aria-pressed="'+(d===cur)+'">'+L.w+'<b>'+L.md+'</b>'+(g?fujiIcon(g.lv):'<span class="na">'+(TRIP[d]?'行程日':'—')+'</span>')+'<span class="dots">'+(redOf(d)?'<i class="fj-dot r"></i> ':'')+(diaOf(d).length?'<i class="fj-dot d"></i>':'')+'</span></button>';}).join("");
-    box.innerHTML=(off?offNote(off):'')+'<div class="fj-key"><span><i class="fj-dot r"></i> 紅富士</span><span><i class="fj-dot d"></i> 鑽石富士</span></div><div class="fj-days">'+st+'</div><div id="fj-det" aria-live="polite">'+detail(h,cur)+'</div>';
+    var trip=Object.keys(TRIP).filter(function(d){return d>=now;}).sort();
+    if(!days.length&&!trip.length){box.innerHTML='<p class="fx-meta">暫時抓不到預報，請用下方按鈕查看。</p>';return;}
+    days.sort();if(days.indexOf(cur)<0&&trip.indexOf(cur)<0)cur=days[0]||trip[0];
+    function chip(d){var L=lab(d),a=h&&grade(h,d,6,10),b=h&&grade(h,d,10,16),g=a&&b?(a.lv<=b.lv?a:b):a||b;
+      return '<button type="button" class="fj-day'+(TRIP[d]?' trip':'')+'" data-d="'+d+'" aria-pressed="'+(d===cur)+'">'+L.w+'<b>'+L.md+'</b>'+(g?fujiIcon(g.lv):'<span class="na">'+(TRIP[d]?'行程日':'—')+'</span>')+'<span class="dots">'+(redOf(d)?'<i class="fj-dot r"></i> ':'')+(diaOf(d).length?'<i class="fj-dot d"></i>':'')+'</span></button>';}
+    box.innerHTML=(off?offNote(off):'')+'<div class="fj-key"><span><i class="fj-dot r"></i> 紅富士</span><span><i class="fj-dot d"></i> 鑽石富士</span></div>'+(trip.length?'<p class="fj-lb">行程日</p><div class="fj-trip">'+trip.map(chip).join("")+'</div>':'')+(days.length?'<p class="fj-lb">未來 7 天（左右滑）</p><div class="fj-days">'+days.map(chip).join("")+'</div>':'')+'<div id="fj-det" aria-live="polite">'+detail(h,cur)+'</div>';
     box.onclick=function(e){var b=e.target.closest(".fj-day");if(!b)return;cur=b.getAttribute("data-d");
-      box.querySelectorAll(".fj-day").forEach(function(x){x.setAttribute("aria-pressed",x===b);});document.getElementById("fj-det").innerHTML=detail(h,cur);};
+      box.querySelectorAll(".fj-day").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-d")===cur);});document.getElementById("fj-det").innerHTML=detail(h,cur);};
   }
   fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(h){
     if(!Array.isArray(h)||h.length<2)throw 0;
