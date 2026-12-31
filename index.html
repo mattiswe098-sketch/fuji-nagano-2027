@@ -132,7 +132,7 @@ h2.sec .dot svg{width:18px;height:18px}
 .fx-meta{font-size:13px;margin:6px 0 0}
 .fj-key{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px}
 .fj-dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);vertical-align:-1px}
-.fj-dot.r{background:var(--coral)} .fj-dot.d{background:var(--yellow)}
+.fj-dot.b{background:#5FA8DC} .fj-dot.r{background:var(--coral)} .fj-dot.d{background:var(--yellow)}
 .fj-days{display:flex;gap:7px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 8px;-webkit-overflow-scrolling:touch}
 .fj-trip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .fj-lb{margin:10px 0 4px;font-size:13px}
@@ -148,7 +148,7 @@ h2.sec .dot svg{width:18px;height:18px}
 .fj-tag{display:inline-block;font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:0 8px;background:var(--paper);margin-left:4px;vertical-align:1px}
 .fj-c{border:var(--line);border-radius:18px;padding:12px;margin-top:10px;background:var(--paper)}
 .fj-c p{margin:0}
-.fj-c.r{background:var(--pink-snow)} .fj-c.d{background:#FFF6D6}
+.fj-c.b{background:#DDF0FA} .fj-c.r{background:var(--pink-snow)} .fj-c.d{background:#FFF6D6}
 .fj-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;font-size:13px}
 .fj-two svg{display:block;margin:2px auto;width:64px;height:51px}
 .fj-t{font-size:25px;line-height:1.3}
@@ -374,7 +374,7 @@ footer svg{width:120px;height:60px;display:block;margin:0 auto 6px}
     <h2 class="sec"><span class="dot" style="background:var(--blue)"><svg viewBox="0 0 18 18"><path d="M1 15 L7 4 Q9 2 11 4 L17 15 Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/></svg></span>富士山預報</h2>
     <div class="card ice">
       <div id="fj-body"><p class="fx-meta">讀取中…</p></div>
-      <p class="fx-meta">早上 06–10 點、白天 10–16 點。用富士山周邊的低雲、中雲雲量、降水和能見度估算（資料：Open-Meteo），只是參考，不是官方預報。紅富士、鑽石富士的時間是用太陽位置算的，可能差幾分鐘。</p>
+      <p class="fx-meta">早上 06–10 點、白天 10–16 點。用富士山周邊的低雲、中雲雲量、降水和能見度估算（資料：Open-Meteo），只是參考，不是官方預報。紅富士、鑽石富士的時間是用太陽位置算的，可能差幾分鐘。逆富士用湖邊的預報風速加雲量估算，湖面實際狀況可能不同，前一晚看最準。</p>
       <div class="acts"><a class="btn nav" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=%E5%AF%8C%E5%A3%AB%E5%B1%B1+%E3%83%A9%E3%82%A4%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9">📹 富士山即時影像</a><a class="btn nav" target="_blank" rel="noopener" href="https://tenki.jp/mountain/famous100/5/25/150.html">🌤️ tenki.jp 富士山天氣</a></div>
     </div>
   </section>
@@ -1095,7 +1095,7 @@ var TICKETS_DATA=[{"id":"jigokudani","name":"地獄谷野猿公苑 入苑券","d
 (function(){
   var box=document.getElementById("fj-body");if(!box)return;
   var TRIP={"2027-02-18":"河口湖","2027-02-19":"山中湖・富士宮","2027-02-20":"朝霧・本栖湖","2027-02-24":"婚紗拍攝"};
-  var url="https://api.open-meteo.com/v1/forecast?latitude=35.36,35.50&longitude=138.73,138.76&hourly=cloud_cover_low,cloud_cover_mid,precipitation,visibility&timezone=Asia%2FTokyo&forecast_days=7";
+  var url="https://api.open-meteo.com/v1/forecast?latitude=35.36,35.50,35.42,35.49&longitude=138.73,138.76,138.88,138.61&hourly=cloud_cover_low,cloud_cover_mid,precipitation,visibility,wind_speed_10m&wind_speed_unit=ms&timezone=Asia%2FTokyo&forecast_days=7";
   function grade(h,date,from,to){
     var a=h[0].hourly,b=h[1].hourly,cl=[],pr=0,vis=99999;
     for(var i=0;i<a.time.length;i++){
@@ -1151,9 +1151,29 @@ var TICKETS_DATA=[{"id":"jigokudani","name":"地獄谷野猿公苑 入苑券","d
     o+='<div class="fj-c"><p>能見度</p>'+(m||n?'<div class="fj-two">'+cell("早上 06–10",m)+cell("白天 10–16",n)+'</div>':'<div class="fj-w"><span>預報還沒出來，約 7 天前開始顯示</span></div>')+'</div>';
     var r=redOf(d);
     if(r){var t=RED[d];o+='<div class="fj-c r"><p>紅富士<span class="fj-tag">'+esc(r[1])+'</span></p><p class="fj-t">'+t+' 起 <small>'+early(t,20)+' 前就位</small></p><p>'+esc(r[0])+'</p>'+wxLine(h,d,t)+pos("r")+'<p class="fj-s">朝陽把積雪的山頂染紅，約 10 分鐘</p>'+acts(gmap(r[2]),gcal("紅富士",d,t,15,r[2]))+'</div>';}
+    o+=reflCard(h,d);
     diaOf(d).forEach(function(x){var s=SPOT[x[0]],p=x[2],w=Math.abs(p)<=0.5?"山頂中央附近":p<0?"山頂偏左":"山頂偏右";
       o+='<div class="fj-c d"><p>夕陽鑽石富士<span class="fj-tag">'+(DAY[d]?esc(DAY[d].dia):"★ "+w)+'</span></p><p class="fj-t">約 '+x[1]+' <small>'+early(x[1],30)+' 前就位</small></p><p>'+esc(s[0])+'・山中湖</p>'+wxLine(h,d,x[1])+pos("d",p)+'<p class="fj-s">太陽落在'+w+(x[0]==="pano"?'｜冬天山路可能結冰，停車位很少':x[0]==="hana"?'｜要在公園裡找對齊的位置':'')+'</p>'+acts(gmap(s[0]+" 山中湖",s[1]),gcal("鑽石富士",d,x[1],10,s[0]+" 山中湖"))+'</div>';});
     return o;
+  }
+  /* 逆富士：[資料點, 湖名, 導航, 時段…]；資料點 1 河口湖、2 山中湖、3 精進湖 */
+  var LAKE={"2027-02-18":[1,"河口湖","大石公園 河口湖",["大石公園 13–15",13,15],["湖月 15–17",15,17]],"2027-02-19":[1,"河口湖","山梨県南都留郡富士河口湖町河口2312",["清晨 06–08",6,8],["退房前 08–10",8,10]],"2027-02-20":[3,"精進湖","精進湖",["10–11 點",10,11]],"2027-02-24":[2,"山中湖","旭日丘湖畔緑地公園 山中湖",["上午 10–13",10,13],["下午 13–17",13,17]]};
+  function lakeOf(d){return OUT[d]?null:LAKE[d]||[1,"河口湖","大石公園 河口湖",["清晨 06–08",6,8],["下午 14–16",14,16]];}
+  function refl(h,d,k,a,b){
+    var x=h&&h[k]&&h[k].hourly,g=h&&grade(h,d,a,b);if(!g||!x||!x.wind_speed_10m)return null;
+    var w=[];x.time.forEach(function(t,i){var n=+t.slice(11,13);if(t.slice(0,10)===d&&n>=a&&n<b&&x.wind_speed_10m[i]!=null)w.push(x.wind_speed_10m[i]);});
+    if(!w.length)return null;
+    var v=w.reduce(function(p,q){return p+q;},0)/w.length,r=Math.round(v*10)/10;
+    return {lv:Math.max(r<=1.2?0:r<=2?1:r<=3?2:3,g.lv),w:r.toFixed(1),c:g.c};
+  }
+  function slots(h,d){var L=lakeOf(d);return L?L.slice(3).map(function(s){return {t:s[0],g:refl(h,d,L[0],s[1],s[2])};}):[];}
+  function reflPic(lv){var k="#3E3A39",m='<path d="M40 60 L122 16 Q150 9 178 16 L260 60 Z" fill="#A8D3E6" stroke="'+k+'" stroke-width="3" stroke-linejoin="round"/><path d="M99 28 L122 16 Q150 9 178 16 L201 28 L185 26 L170 34 L150 26 L130 34 L115 26 Z" fill="#fff" stroke="'+k+'" stroke-width="2" stroke-linejoin="round"/>',o=[0.6,0.42,0.2,0][lv],wv="",i;
+    for(i=0;i<[1,2,4,6][lv];i++)wv+='<path d="M'+(70+(i*53)%130)+' '+(72+(i*17)%42)+' q8 -5 16 0 t16 0" fill="none" stroke="'+k+'" stroke-width="2.2" stroke-linecap="round"/>';
+    return '<svg class="fj-pos" viewBox="0 0 300 124" role="img" aria-label="富士山和湖面倒影"><rect x="16" y="60" width="268" height="60" rx="14" fill="#BFE0F2" stroke="'+k+'" stroke-width="3"/>'+(o?'<g opacity="'+o+'" transform="matrix(1 0 0 -1 0 120)">'+m+'</g>':'')+wv+m+'<circle cx="140" cy="44" r="2.3" fill="'+k+'"/><circle cx="160" cy="44" r="2.3" fill="'+k+'"/><path d="M145 48 q5 5 10 0" fill="none" stroke="'+k+'" stroke-width="2.3" stroke-linecap="round"/></svg>';}
+  function reflCard(h,d){
+    var L=lakeOf(d);if(!L)return "";var S=slots(h,d),ok=S.filter(function(x){return x.g;}),best=ok.length?Math.min.apply(null,ok.map(function(x){return x.g.lv;})):null;
+    return '<div class="fj-c b"><p>逆富士<span class="fj-tag">'+L[1]+'</span></p>'+(ok.length?reflPic(best)+'<div class="fj-two"'+(S.length<2?' style="grid-template-columns:1fr"':'')+'>'+S.map(function(x){return '<div>'+x.t+'<br><span style="font-size:17px">'+(x.g?FJ_LAB[x.g.lv]:"—")+'</span>'+(x.g?'<br>風 '+x.g.w+' m/s・雲 '+x.g.c+'%':'')+'</div>';}).join("")+'</div>':reflPic(0)+'<div class="fj-w"><span>風速預報還沒出來，約 7 天前開始顯示</span></div>')+
+      '<p class="fj-s">風越小湖面越平，1.2 m/s 以下最容易出現'+(L[0]===3?'｜湖面結冰就沒有倒影':'')+'</p><div class="acts"><a class="btn nav" target="_blank" rel="noopener" href="'+esc(gmap(L[2]))+'">📍 導航</a>'+(L[0]===1?'<a class="btn nav" target="_blank" rel="noopener" href="https://livecamera.fujiyamasan.com/yamanashi-fujikawaguchiko-lake-kawaguchi-mount-fuji.html">📹 河口湖即時影像</a>':'')+'</div></div>';
   }
   function draw(h,off){
     var days=[],now=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
@@ -1162,8 +1182,8 @@ var TICKETS_DATA=[{"id":"jigokudani","name":"地獄谷野猿公苑 入苑券","d
     if(!days.length&&!trip.length){box.innerHTML='<p class="fx-meta">暫時抓不到預報，請用下方按鈕查看。</p>';return;}
     days.sort();if(days.indexOf(cur)<0&&trip.indexOf(cur)<0)cur=days[0]||trip[0];
     function chip(d){var L=lab(d),a=h&&grade(h,d,6,10),b=h&&grade(h,d,10,16),g=a&&b?(a.lv<=b.lv?a:b):a||b;
-      return '<button type="button" class="fj-day'+(TRIP[d]?' trip':'')+'" data-d="'+d+'" aria-pressed="'+(d===cur)+'">'+L.w+'<b>'+L.md+'</b>'+(g?fujiIcon(g.lv):'<span class="na">'+(TRIP[d]?'行程日':'—')+'</span>')+'<span class="dots">'+(redOf(d)?'<i class="fj-dot r"></i> ':'')+(diaOf(d).length?'<i class="fj-dot d"></i>':'')+'</span></button>';}
-    box.innerHTML=(off?offNote(off):'')+'<div class="fj-key"><span><i class="fj-dot r"></i> 紅富士</span><span><i class="fj-dot d"></i> 鑽石富士</span></div>'+(trip.length?'<p class="fj-lb">行程日</p><div class="fj-trip">'+trip.map(chip).join("")+'</div>':'')+(days.length?'<p class="fj-lb">未來 7 天（左右滑）</p><div class="fj-days">'+days.map(chip).join("")+'</div>':'')+'<div id="fj-det" aria-live="polite">'+detail(h,cur)+'</div>';
+      return '<button type="button" class="fj-day'+(TRIP[d]?' trip':'')+'" data-d="'+d+'" aria-pressed="'+(d===cur)+'">'+L.w+'<b>'+L.md+'</b>'+(g?fujiIcon(g.lv):'<span class="na">'+(TRIP[d]?'行程日':'—')+'</span>')+'<span class="dots">'+(slots(h,d).some(function(x){return x.g&&x.g.lv<=1;})?'<i class="fj-dot b"></i> ':'')+(redOf(d)?'<i class="fj-dot r"></i> ':'')+(diaOf(d).length?'<i class="fj-dot d"></i>':'')+'</span></button>';}
+    box.innerHTML=(off?offNote(off):'')+'<div class="fj-key"><span><i class="fj-dot b"></i> 逆富士有機會</span><span><i class="fj-dot r"></i> 紅富士</span><span><i class="fj-dot d"></i> 鑽石富士</span></div>'+(trip.length?'<p class="fj-lb">行程日</p><div class="fj-trip">'+trip.map(chip).join("")+'</div>':'')+(days.length?'<p class="fj-lb">未來 7 天（左右滑）</p><div class="fj-days">'+days.map(chip).join("")+'</div>':'')+'<div id="fj-det" aria-live="polite">'+detail(h,cur)+'</div>';
     box.onclick=function(e){var b=e.target.closest(".fj-day");if(!b)return;cur=b.getAttribute("data-d");
       box.querySelectorAll(".fj-day").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-d")===cur);});document.getElementById("fj-det").innerHTML=detail(h,cur);};
   }
